@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="narrow"><div class="form-card">
+<h1>Delete listing?</h1>
+<p>Are you sure you want to delete <strong>{{ book.title }}</strong>? This action cannot be undone.</p>
+<form method="post">{% csrf_token %}
+<button class="btn btn-danger" type="submit">Yes, delete</button>
+<a class="btn btn-light" href="{% url 'book-detail' book.pk %}">Cancel</a>
+</form></div></div>
+{% endblock %}

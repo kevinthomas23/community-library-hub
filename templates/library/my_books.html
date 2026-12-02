@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My Listings{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">Your contribution</span><h1>My book listings</h1></div>
+<a class="btn btn-primary" href="{% url 'book-create' %}">+ Add a book</a></div>
+<div class="book-grid">
+{% for book in books %}
+<article class="book-card"><span class="status status-{{ book.status }}">{{ book.get_status_display }}</span>
+<h3><a href="{% url 'book-detail' book.pk %}">{{ book.title }}</a></h3><p class="muted">{{ book.author }}</p>
+<div class="card-bottom"><a href="{% url 'book-update' book.pk %}">Edit</a><a href="{% url 'book-delete' book.pk %}">Delete</a></div>
+</article>
+{% empty %}<div class="empty-state">You have not listed any books yet.</div>{% endfor %}
+</div>
+{% endblock %}

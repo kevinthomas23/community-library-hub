@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Campus Book Exchange | Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">A student-powered learning community</span>
+        <h1>Pass a book on.<br><span>Move knowledge forward.</span></h1>
+        <p>Find academic textbooks, reference manuals and exam guides shared by fellow residents.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{% url 'catalog' %}">Explore the library</a>
+            {% if user.is_authenticated %}
+                <a class="btn btn-light" href="{% url 'book-create' %}">List a book</a>
+            {% else %}
+                <a class="btn btn-light" href="{% url 'signup' %}">Create an account</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-art"><div class="book-stack">📚</div><p>Borrow · Swap · Learn</p></div>
+</section>
+<section class="section-heading">
+    <div><span class="eyebrow">Community collection</span><h2>Recently shared books</h2></div>
+    <a href="{% url 'catalog' %}">View all books →</a>
+</section>
+<div class="book-grid">
+    {% for book in featured_books %}
+    <article class="book-card">
+        <span class="status status-{{ book.status }}">{{ book.get_status_display }}</span>
+        <h3><a href="{% url 'book-detail' book.pk %}">{{ book.title }}</a></h3>
+        <p class="muted">by {{ book.author }}</p>
+        <p class="book-meta">Edition {{ book.edition }} · {{ book.copies }} copy/copies</p>
+        <p class="muted">Shared by {{ book.owner.username }}</p>
+    </article>
+    {% empty %}
+    <div class="empty-state">No books have been listed yet. Be the first to share one!</div>
+    {% endfor %}
+</div>
+<section class="how-section">
+    <h2>How it works</h2>
+    <div class="steps">
+        <div><strong>01</strong><h3>Discover</h3><p>Search books shared by residents.</p></div>
+        <div><strong>02</strong><h3>Connect</h3><p>Send a borrow or swap inquiry.</p></div>
+        <div><strong>03</strong><h3>Share</h3><p>List books you no longer need.</p></div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="narrow">
+    <div class="form-card">
+        <span class="eyebrow">Share with your community</span><h1>{{ heading }}</h1>
+        <p class="muted">Fields marked with * are required. ISBN-10 and ISBN-13 checksums are validated.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                    {{ field }}
+                    {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                    {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+                </div>
+            {% endfor %}
+            {% if form.non_field_errors %}<div class="error">{{ form.non_field_errors }}</div>{% endif %}
+            <button class="btn btn-primary btn-full" type="submit">Save listing</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
